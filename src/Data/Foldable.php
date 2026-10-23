@@ -1,7 +1,6 @@
 <?php
 
-$foldrArray = function($f, $init, $xs) use (&$foldrArray) {
-    
+$foldrArray = function ($f, $init, $xs) use (&$foldrArray) {
     $acc = $init;
     for ($i = \count($xs) - 1; $i >= 0; $i--) {
         $f1 = $f($xs[$i]);
@@ -11,8 +10,7 @@ $foldrArray = function($f, $init, $xs) use (&$foldrArray) {
 };
 $exports['foldrArray'] = $foldrArray;
 
-$foldlArray = function($f, $init, $xs) use (&$foldlArray) {
-    
+$foldlArray = function ($f, $init, $xs) use (&$foldlArray) {
     $acc = $init;
     for ($i = 0, $len = \count($xs); $i < $len; $i++) {
         $f1 = $f($acc);

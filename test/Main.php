@@ -1,6 +1,6 @@
 <?php
 
-$arrayFrom1UpTo = function($n) {
+$arrayFrom1UpTo = function ($n) {
     $result = [];
     for ($i = 1; $i <= $n; $i++) {
         $result[] = $i;
@@ -8,7 +8,7 @@ $arrayFrom1UpTo = function($n) {
     return $result;
 };
 
-$arrayReplicate = function($n, $x) use (&$arrayReplicate) {
+$arrayReplicate = function ($n, $x) use (&$arrayReplicate) {
     $result = [];
     for ($i = 1; $i <= $n; $i++) {
         $result[] = $x;
@@ -16,11 +16,11 @@ $arrayReplicate = function($n, $x) use (&$arrayReplicate) {
     return $result;
 };
 
-$mkNEArray = function($nothing, $just, $arr) use (&$mkNEArray) {
+$mkNEArray = function ($nothing, $just, $arr) use (&$mkNEArray) {
     return count($arr) > 0 ? $just($arr) : $nothing;
 };
 
-$foldMap1NEArray = function($append, $f, $arr) use (&$foldMap1NEArray) {
+$foldMap1NEArray = function ($append, $f, $arr) use (&$foldMap1NEArray) {
     $acc = $f($arr[0]);
     $len = count($arr);
     for ($i = 1; $i < $len; $i++) {

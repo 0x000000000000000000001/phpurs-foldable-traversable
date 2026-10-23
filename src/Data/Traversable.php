@@ -1,13 +1,39 @@
 <?php
 
-$traverseArrayImpl = function($apply, $map, $pure, $f, $array) use (&$traverseArrayImpl) {
+$traverseArrayImpl = function ($apply, $map, $pure, $f, $array) {
+    $array1 = function ($a) {
+        return [$a];
+    };
+    $array2 = function ($a) {
+        return function ($b) use ($a) {
+            return [$a, $b];
+        };
+    };
+    $array3 = function ($a) {
+        return function ($b) use ($a) {
+            return function ($c) use ($a, $b) {
+                return [$a, $b, $c];
+            };
+        };
+    };
+    $concat2 = function ($xs) {
+        return function ($ys) use ($xs) {
+            return \array_merge($xs, $ys);
+        };
+    };
 
-    $array1 = function ($a) { return [$a]; };
-    $array2 = function ($a) { return function ($b) use ($a) { return [$a, $b]; }; };
-    $array3 = function ($a) { return function ($b) use ($a) { return function ($c) use ($a, $b) { return [$a, $b, $c]; }; }; };
-    $concat2 = function ($xs) { return function ($ys) use ($xs) { return \array_merge($xs, $ys); }; };
-    
-    $go = function ($bot, $top) use (&$go, $array, $apply, $map, $pure, $f, $array1, $array2, $array3, $concat2) {
+    $go = function ($bot, $top) use (
+        &$go,
+        $array,
+        $apply,
+        $map,
+        $pure,
+        $f,
+        $array1,
+        $array2,
+        $array3,
+        $concat2,
+    ) {
         switch ($top - $bot) {
             case 0:
                 return $pure([]);

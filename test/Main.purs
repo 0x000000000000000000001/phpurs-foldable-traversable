@@ -100,9 +100,10 @@ main = do
 
   log "Test foldableWithIndexArray instance"
   testFoldableWithIndexArrayWith 20
+  testFoldableWithIndexArrayWith 1_000
 
   log "Test foldableWithIndexArray instance is stack safe"
-  testFoldableWithIndexArrayWith 20_000
+  testFoldableWithIndexArrayStackSafe 20_000
 
   log "Test FoldableWithIndex laws for array instance"
   testFoldableWithIndexLawsOn
@@ -264,6 +265,15 @@ testFoldableWithIndexFWith f n = do
 
 testFoldableWithIndexArrayWith :: Int -> Effect Unit
 testFoldableWithIndexArrayWith = testFoldableWithIndexFWith arrayFrom1UpTo
+
+testFoldableWithIndexArrayStackSafe :: Int -> Effect Unit
+testFoldableWithIndexArrayStackSafe n = do
+  let dat = arrayFrom1UpTo n
+  -- Sum_{1 <= i <= n} (i + i) = n * (n + 1), which fits in 32-bit Int at n = 20_000.
+  let expectedSum = n * (n + 1)
+  assert $ foldrWithIndex (\i x y -> (i + 1) + x + y) 0 dat == expectedSum
+  assert $ foldlWithIndex (\i y x -> y + (i + 1) + x) 0 dat == expectedSum
+  assert $ foldMapWithIndex (\i x -> Additive ((i + 1) + x)) dat == Additive expectedSum
 
 
 data Tuple a b = Tuple a b

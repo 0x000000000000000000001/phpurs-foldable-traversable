@@ -1,36 +1,37 @@
 <?php
+declare(strict_types=1);
 
-$arrayFrom1UpTo = function ($n) {
+namespace Test\Main;
+
+function arrayFrom1UpTo(int $n): array
+{
     $result = [];
     for ($i = 1; $i <= $n; $i++) {
         $result[] = $i;
     }
     return $result;
-};
+}
 
-$arrayReplicate = function ($n, $x) use (&$arrayReplicate) {
+function arrayReplicate(int $n, mixed $x): array
+{
     $result = [];
     for ($i = 1; $i <= $n; $i++) {
         $result[] = $x;
     }
     return $result;
-};
+}
 
-$mkNEArray = function ($nothing, $just, $arr) use (&$mkNEArray) {
-    return count($arr) > 0 ? $just($arr) : $nothing;
-};
+function mkNEArray(mixed $nothing, callable $just, array $arr): mixed
+{
+    return \count($arr) > 0 ? $just($arr) : $nothing;
+}
 
-$foldMap1NEArray = function ($append, $f, $arr) use (&$foldMap1NEArray) {
+function foldMap1NEArray(callable $append, callable $f, array $arr): mixed
+{
     $acc = $f($arr[0]);
-    $len = count($arr);
+    $len = \count($arr);
     for ($i = 1; $i < $len; $i++) {
         $acc = $append($acc)($f($arr[$i]));
     }
     return $acc;
-};
-
-$exports['arrayFrom1UpTo'] = $arrayFrom1UpTo;
-$exports['arrayReplicate'] = $arrayReplicate;
-$exports['mkNEArray'] = $mkNEArray;
-$exports['foldMap1NEArray'] = $foldMap1NEArray;
-return $exports;
+}
